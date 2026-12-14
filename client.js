@@ -312,6 +312,26 @@ window.__ModuleLoader__.load({
       return (key) => DICT[lang][key] || DICT.en[key] || key;
     }
 
+    function SidebarIcon() {
+      return h(
+        'svg',
+        {
+          viewBox: '0 0 24 24',
+          width: 20,
+          height: 20,
+          fill: 'none',
+          stroke: 'currentColor',
+          strokeWidth: 1.8,
+          strokeLinecap: 'round',
+          strokeLinejoin: 'round',
+          'aria-hidden': 'true',
+        },
+        h('rect', { x: 3, y: 3, width: 18, height: 18, rx: 3 }),
+        h('circle', { cx: 8.5, cy: 8.5, r: 1.5 }),
+        h('path', { d: 'M21 15l-5-5L5 21' }),
+      );
+    }
+
     function useLocale(ctx) {
       const service = ctx.get('locale');
       const [locale, setLocale] = React.useState(() => {
@@ -1148,6 +1168,26 @@ window.__ModuleLoader__.load({
           /* locale is best-effort */
         }
 
+        const sidebarLabel = () => {
+          try {
+            const current = ctx.get('locale')?.getLocale?.();
+            return makeT(current)('title');
+          } catch {
+            return makeT(undefined)('title');
+          }
+        };
+
+        try {
+          ctx.slots.inject('sidebar.panellist', () =>
+            ctx.slots.register(
+              { name: 'sidebar.panellist', id: MAIN_KEY, order: 0, label: sidebarLabel },
+              SidebarIcon,
+            ),
+          );
+        } catch {
+          /* older hosts can still use the legacy launcher registry */
+        }
+
         ctx.slots.inject('main', () =>
           ctx.slots.register({ name: 'main', key: MAIN_KEY }, () => h(Panel, { ctx })),
         );
@@ -1172,4 +1212,3 @@ window.__ModuleLoader__.load({
     };
   },
 });
-
