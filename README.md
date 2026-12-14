@@ -1,22 +1,12 @@
 # dsh-media-atelier（媒体工坊）
 
-[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](./LICENSE) [![dsh](https://img.shields.io/badge/dsh-0.3.x-4b8bbe)](https://github.com/deepseek-ai/deepseek-harness)
-
 给 DeepSeek Harness 加上 **生图 / 生视频** 能力，并把产物统一管理起来。插件本身不属于任何一家 API：设置页里自由添加、编辑、切换多个提供商（Agnes / OpenAI / 任意 OpenAI 兼容网关 / 完全自定义），面板选项与工具描述都跟着**当前接入的提供商**走。
 
 **Media Atelier** for DeepSeek Harness — image and video generation against any provider, with a single local media library.
 
-面板入口：侧栏左上角「插件入口」→「我的插件」→「媒体工坊」。
+GitHub：[tianxuezhiyuan/dsh-media-atelier](https://github.com/tianxuezhiyuan/dsh-media-atelier)
 
-## 安装
-
-需要 dsh `>=0.3.0-rc.1 <0.4.0`。
-
-```shell
-dsh plugin --profile web add github:tianxuezhiyuan/dsh-media-atelier
-```
-
-安装后重启 harness 生效。首次使用请在面板「设置」里添加提供商并填入 API Key（密钥只存本机，不随插件分发）。
+面板入口：左侧栏的「媒体工坊」图标直接打开，无需安装 `dsh-plugin-launcher`。若当前 DSH 版本没有 `sidebar.panellist` 槽位，则仍可通过旧版「插件入口」→「我的插件」→「媒体工坊」兼容入口打开。
 
 ## 能力
 
@@ -84,7 +74,19 @@ media-atelier/
 
 ## 打包
 
-需要把插件带到另一台机器时，在插件目录执行：
+从 GitHub 安装时，可使用仓库地址：
+
+```shell
+dsh plugin --profile desktop add github:tianxuezhiyuan/dsh-media-atelier#main
+```
+
+需要固定版本时，使用对应的 release tag：
+
+```shell
+dsh plugin --profile desktop add github:tianxuezhiyuan/dsh-media-atelier#v0.3.1
+```
+
+也可以把插件带到另一台机器时，在插件目录执行：
 
 ```shell
 npm pack --ignore-scripts --pack-destination dist
@@ -110,7 +112,7 @@ dsh plugin install <路径>/dsh-media-atelier-0.3.1.tgz
 | 文件 | 作用 |
 | --- | --- |
 | `index.js` | 宿主半：提供商配置、预设、工具注册、`/media-atelier` 路由、生图/生视频调用、打包 |
-| `client.js` | 客户端半：`main` 面板、设置页、locale、样式、向「插件入口」注册自己 |
+| `client.js` | 客户端半：`main` 面板、`sidebar.panellist` 独立入口、设置页、locale、样式，并兼容向旧版「插件入口」注册 |
 | `cordis.patch.yml` | 向 profile 插入 `media-atelier` 行 |
 | `locale/*.json` | 插件标题与描述 |
 | `icon.svg` | 插件图标 |
