@@ -1,14 +1,9 @@
 {
   "name": "dsh-media-atelier",
   "version": "0.3.1",
+  "private": false,
   "type": "module",
   "description": "媒体工坊：多提供商生图 / 生视频与统一产物库 | Media Atelier: multi-provider image & video generation with a unified library",
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/tianxuezhiyuan/dsh-media-atelier.git"
-  },
-  "homepage": "https://github.com/tianxuezhiyuan/dsh-media-atelier#readme",
-  "bugs": "https://github.com/tianxuezhiyuan/dsh-media-atelier/issues",
   "icon": "./icon.svg",
   "main": "index.js",
   "engines": {
@@ -24,6 +19,14 @@
     "media"
   ],
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/tianxuezhiyuan/dsh-media-atelier.git"
+  },
+  "homepage": "https://github.com/tianxuezhiyuan/dsh-media-atelier",
+  "bugs": {
+    "url": "https://github.com/tianxuezhiyuan/dsh-media-atelier/issues"
+  },
   "exports": {
     ".": "./index.js",
     "./client": "./client.js",
@@ -37,8 +40,7 @@
     "cordis.patch.yml",
     "locale/*.json",
     "icon.svg",
-    "README.md",
-    "LICENSE"
+    "README.md"
   ],
   "scripts": {
     "pack:local": "npm pack --ignore-scripts --pack-destination dist"
